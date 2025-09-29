@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⚖️ Misión Código Vital: Las Reglas que Protegen la Vida</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #111111; color: #E5E7EB; }
+    h1, h2, h3, .font-title { font-family: 'Orbitron', sans-serif; }
+    .theme-box { border: 2px solid #4B5563; box-shadow: 0 0 15px rgba(245, 158, 11, 0.2), inset 0 0 8px rgba(75,85,99,.5); background: rgba(20,20,20,.6); backdrop-filter: blur(10px); }
+    .theme-button { border: 2px solid; transition: all .3s ease; text-shadow: 0 0 2px currentColor; }
+    .theme-button-primary { border-color:#F59E0B; color:#FCD34D; background:transparent; box-shadow:0 0 5px #F59E0B, inset 0 0 5px rgba(245, 158, 11,.3); }
+    .theme-button-primary:hover { background:#F59E0B; color:#111; box-shadow:0 0 20px #F59E0B; }
+    .theme-button-secondary { border-color:#9CA3AF; color:#E5E7EB; box-shadow:0 0 5px #9CA3AF, inset 0 0 5px rgba(156,163,175,.2); }
+    .theme-button-secondary:hover { background:#9CA3AF; color:#111; box-shadow:0 0 20px #9CA3AF; }
+    .option-item { border: 2px solid #4B5563; background: rgba(40,40,40,.5); transition: all .2s; }
+    .option-item:hover, .option-item.selected { border-color:#F59E0B; background: rgba(245, 158, 11,.2); box-shadow: 0 0 10px #F59E0B; }
+    .progress-bar-inner { transition: all .5s ease-in-out; text-shadow: 0 0 4px rgba(0,0,0,0.8); }
+    .timer-bar-inner { transition: all 1s linear; animation: pulse-amber 2s infinite; }
+    @keyframes pulse-amber { 0%{ box-shadow:0 0 3px #F59E0B } 50%{ box-shadow:0 0 10px #F59E0B } 100%{ box-shadow:0 0 3px #F59E0B } }
+    .option-item:focus, .theme-select:focus { outline: none; box-shadow: 0 0 0 3px rgba(245, 158, 11,.6); border-color: #F59E0B; }
+    .pulsing-badge { animation: pulse-badge 2s infinite ease-in-out; }
+    @keyframes pulse-badge { 
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.6)); }
+      50% { filter: drop-shadow(0 0 20px rgba(245, 158, 11, 1)); }
+    }
+    .theme-select {
+        background-color: #1f2937;
+        border: 2px solid #4b5563;
+        color: #e5e7eb;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239ca3af' class='bi bi-chevron-down' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1em 1em;
+        padding-right: 2.5rem;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-2 sm:p-4">
+  <div id="game-container" class="w-full max-w-4xl mx-auto">
+    <!-- Pantalla inicial -->
+    <div id="start-screen" class="text-center">
+      <img src="https://i.imgur.com/jrW2403.png" alt="Logo de la Agencia Nacional de Seguridad Vial" class="mx-auto mb-6 h-20" />
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-amber-400 mb-2" style="text-shadow: 0 0 10px rgba(251, 191, 36,.7);">⚖️ Misión 2: Código Vital</h1>
+      <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-amber-200 mb-4 font-title">Las Reglas que Protegen la Vida</h2>
+      <div class="theme-box p-4 sm:p-6 rounded-2xl">
+        <p class="text-sm sm:text-base text-gray-200 mb-2">En tu territorio, las normas de tránsito se perciben como un obstáculo y no como un pacto social para proteger la vida. El desconocimiento genera riesgos y la desconfianza impide el cambio.</p>
+        <p class="text-sm sm:text-base text-amber-200 font-medium mb-6">Tu desafío es dominar las leyes y resoluciones que sustentan la seguridad vial en Colombia. Supera 10 retos para usar la normativa como una herramienta de participación, exigibilidad y transformación cultural.</p>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+          <button onclick="startGame()" class="theme-button theme-button-primary font-bold py-3 px-6 sm:px-8 rounded-lg text-base sm:text-lg uppercase font-title">Aceptar Misión</button>
+          <button onclick="toggleFullScreen()" class="sm:hidden theme-button theme-button-secondary font-bold py-3 px-6 rounded-lg text-base uppercase font-title flex items-center justify-center gap-2">
+            <i class="ph ph-arrows-out"></i>
+            Pantalla Completa
+          </button>
+        </div>
+        <p class="sm:hidden mt-2 text-xs text-gray-400">Sugerencia: activa <b>pantalla completa</b> para una mejor experiencia.</p>
+      </div>
+    </div>
+
+    <!-- Juego principal -->
+    <div id="main-game" class="hidden">
+      <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full items-start">
+        
+        <div class="w-full sm:w-auto flex flex-row gap-4 items-start shrink-0">
+          <div id="progress-bar-container" class="relative w-full sm:w-8 h-8 sm:h-64 bg-gray-800 rounded-full border-2 border-gray-600 overflow-hidden flex sm:flex-col">
+             <!-- Los segmentos de progreso son añadidos por JS -->
+          </div>
+          <div class="relative w-full sm:w-4 h-4 sm:h-64 bg-gray-800 rounded-full border-2 border-gray-600 overflow-hidden">
+            <div id="timer-bar" class="absolute bottom-0 left-0 w-full bg-gradient-to-r sm:bg-gradient-to-t from-amber-400 to-orange-500 rounded-full timer-bar-inner" style="width: 100%; height: 100%;">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-grow w-full">
+          <div id="game-content" class="theme-box p-4 rounded-2xl relative h-full">
+            <button id="fullscreen-btn" onclick="toggleFullScreen()" class="sm:hidden absolute top-2 right-2 text-gray-400 hover:text-white transition-colors z-20" aria-label="Pantalla completa">
+              <i class="ph ph-arrows-out text-2xl"></i>
+            </button>
+            <div class="flex justify-between items-start mb-2">
+              <h2 id="puzzle-title" class="text-xl sm:text-2xl font-bold text-amber-300 flex items-center gap-3"></h2>
+            </div>
+            <div id="puzzle-content" class="min-h-[280px] sm:min-h-[320px]"></div>
+            <div id="navigation-buttons" class="mt-4 flex justify-end items-center"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pantalla final -->
+    <div id="win-screen" class="hidden text-center relative">
+        <canvas id="win-confetti-canvas" class="pointer-events-none absolute inset-0 w-full h-full z-20"></canvas>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-amber-300 mb-2" style="text-shadow: 0 0 10px rgba(251, 191, 36,.7);">¡Misión Cumplida!</h1>
+        <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-amber-100 mb-4 font-title">Misión Código Vital: Las Reglas que Protegen la Vida</h2>
+        <div class="theme-box p-4 sm:p-8 rounded-2xl">
+            <img src="https://i.imgur.com/jrW2403.png" alt="Logo de la Agencia Nacional de Seguridad Vial" class="mx-auto mb-6 h-16" />
+            <div class="flex flex-col md:flex-row justify-center items-center gap-x-6 gap-y-4 mb-6">
+                <svg class="w-24 h-24 sm:w-32 sm:h-32 pulsing-badge flex-shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="47.5" fill="url(#comp-bg-amber)"/>
+                  <!-- Scroll / Law document shape -->
+                  <path d="M30 20 Q25 50 30 80 H70 Q75 50 70 20 H30 Z" stroke="url(#comp-border-amber)" stroke-width="2.5" fill="rgba(252, 211, 77, 0.1)"/>
+                  <path d="M30 20 C 35 22, 65 22, 70 20" stroke="url(#comp-border-amber)" stroke-width="2"/>
+                  <path d="M30 80 C 35 78, 65 78, 70 80" stroke="url(#comp-border-amber)" stroke-width="2"/>
+                  <!-- Stylized Balance Scale -->
+                  <path d="M50 35 L35 45 M50 35 L65 45 M50 35 V 65 M30 65 H70" stroke="url(#comp-border-amber)" stroke-width="2"/>
+                  <circle cx="35" cy="50" r="5" stroke="url(#comp-border-amber)" stroke-width="1.5" fill="none"/>
+                  <circle cx="65" cy="50" r="5" stroke="url(#comp-border-amber)" stroke-width="1.5" fill="none"/>
+                  <circle cx="50" cy="50" r="42.5" stroke="url(#comp-outer-ring-amber)" stroke-width="1.5" stroke-dasharray="5 5"/>
+                  <defs>
+                      <radialGradient id="comp-bg-amber" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 50) rotate(90) scale(50)">
+                          <stop stop-color="#78350F"/>
+                          <stop offset="1" stop-color="#9A3412"/>
+                      </radialGradient>
+                      <linearGradient id="comp-border-amber" x1="50" y1="20" x2="50" y2="80" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#FBBF24"/>
+                          <stop offset="1" stop-color="#F59E0B"/>
+                      </linearGradient>
+                       <linearGradient id="comp-outer-ring-amber" x1="50" y1="7.5" x2="50" y2="92.5" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#FCD34D"/>
+                          <stop offset="1" stop-color="#FBBF24"/>
+                      </linearGradient>
+                  </defs>
+              </svg>
+
+                <div class="text-center md:text-left">
+                    <p class="text-base sm:text-lg text-amber-200 font-title mb-1">Insignia Obtenida:</p>
+                    <h3 class="text-xl sm:text-2xl text-white font-bold font-title">Defensor/a del Código Vital</h3>
+                </div>
+            </div>
+            <p class="text-base sm:text-lg text-amber-100 mb-4">¡Felicidades! Has descifrado el Código Vital. Ahora no solo conoces las normas, sino que entiendes su poder para transformar la cultura, exigir derechos y construir una movilidad más justa para todos y todas.</p>
+        </div>
+        <button onclick="restartGame()" class="theme-button theme-button-secondary font-bold py-3 px-8 rounded-lg text-lg sm:text-xl uppercase mt-8 font-title">Jugar de Nuevo</button>
+    </div>
+  </div>
+
+  <script>
+  /* =========================
+     UTILS
+   ========================= */
+  function shuffle(array) {
+    let currentIndex = array.length, randomIndex;
+    while (currentIndex != 0) {
+      randomIndex = Math.floor(Math.random() * currentIndex);
+      currentIndex--;
+      [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+    }
+    return array;
+  }
+
+  /* =========================
+     CONFIG & BANCO DE RETOS
+   ========================= */
+  const puzzles = [
+    { type:'single-choice', icon:'ph-scroll-fill',
+      context: 'Toda la regulación del tránsito en Colombia parte de una norma principal.',
+      question:'¿Cuál es la ley que establece el Código Nacional de Tránsito Terrestre?',
+      options:['Ley 1503 de 2011','Ley 769 de 2002','Ley 2251 de 2022','Constitución Política'],
+      correct:1,
+      feedbackCorrect:'¡Correcto! La Ley 769 de 2002 es la columna vertebral de la normativa de tránsito en el país.',
+      feedbackIncorrect:'Aunque todas son importantes, la Ley 769 de 2002 es la que crea el Código Nacional de Tránsito.'
+    },
+    { type:'single-choice', icon:'ph-student-fill',
+      context: 'Una ley fundamental cambió el enfoque, llevando la seguridad vial a las aulas.',
+      question:'¿Qué ley estableció la obligatoriedad de la educación vial en todos los niveles escolares?',
+      options:['Ley 1702 de 2013 (Crea la ANSV)','Decreto 1079 de 2015','Ley 1503 de 2011','Ley 1811 de 2016 (Ley Probici)'],
+      correct:2,
+      feedbackCorrect:'¡Excelente! La Ley 1503 de 2011 marcó un hito al integrar la seguridad vial en el sistema educativo.',
+      feedbackIncorrect:'Piensa en la norma que conectó directamente la seguridad vial con la educación formal.'
+    },
+    { type:'fill-in-the-blank', icon:'ph-gavel-fill',
+      context: 'Cuando un agente de tránsito te notifica una presunta infracción, no te está multando todavía.',
+      question:'El documento que inicia el proceso sancionatorio se llama ________, no multa.',
+      options:['Notificación','Comparendo','Sanción'],
+      correct:1,
+      feedbackCorrect:'¡Así es! El comparendo es la orden formal de presentarse ante la autoridad, garantizando el derecho a la defensa.',
+      feedbackIncorrect:'Recuerda, el primer paso del proceso no es la sanción final. Es una notificación para comparecer.'
+    },
+    { type:'multiple-choice', icon:'ph-user-list-fill',
+      context: 'La ley define de forma amplia quiénes participan en el sistema vial.',
+      question:'Además de quienes conducen y caminan, ¿cuáles de los siguientes también son considerados actores viales por la ley?',
+      options:['Pasajeros/as de un vehículo','Autoridades de tránsito','Personal de las aseguradoras','Los vehículos por sí mismos'],
+      correct:[0,1,2],
+      feedbackCorrect:'¡Muy bien! La ley tiene una visión amplia, reconociendo que todos los que participan en la vía son actores con responsabilidades, incluyendo a quienes viajan, regulan y atienden las consecuencias.',
+      feedbackIncorrect:'Piensa de forma integral. La ley considera actores viales a casi todas las personas y entidades que interactúan en la movilidad.'
+    },
+    { type: 'dropdown-matching', icon: 'ph-police-car-fill',
+      context: 'Diferentes entidades tienen roles específicos en la gestión del tránsito.',
+      question: 'Relaciona la autoridad con su principal función en seguridad vial:',
+      stems: ['Ministerio de Transporte', 'Agencia Nacional de Seguridad Vial (ANSV)', 'Organismos de Tránsito Municipales'],
+      options: ['Define la política nacional y expide reglamentos.', 'Coordina, planifica y apoya la política de seguridad vial.', 'Aplican la norma en el territorio (licencias, comparendos, etc.).'],
+      correct: {0:0, 1:1, 2:2}, 
+      feedbackCorrect: '¡Perfecto! Entiendes la estructura institucional de la seguridad vial en Colombia.',
+      feedbackIncorrect: 'Piensa en los niveles de acción: nacional (política), nacional (coordinación) y local (operación).'
+    },
+    { type:'numbered-ordering', icon:'ph-warning-octagon-fill',
+      context: 'Las infracciones se clasifican según su gravedad y riesgo.',
+      question:'Ordena las siguientes infracciones de la menos grave (1) a la más grave (4):',
+      items:['Conducir en estado de embriaguez','No portar la licencia de conducción','No detenerse ante una señal de "PARE"','Estacionar en sitio prohibido'],
+      correct: {0:4, 1:2, 2:3, 3:1},
+      feedbackCorrect:'¡Excelente! Comprendes la lógica de la norma: a mayor riesgo para la vida, mayor es la gravedad de la infracción.',
+      feedbackIncorrect:'Piensa en el nivel de peligro que cada acción representa. El estacionamiento indebido es menos riesgoso que conducir bajo los efectos del alcohol.'
+    },
+     { type:'single-choice', icon:'ph-chalkboard-teacher-fill',
+      context: 'La "Ley Julián Esteban" (Ley 2251 de 2022) introdujo un cambio de mentalidad crucial.',
+      question:'¿Cuál fue el principal aporte de la Ley 2251 de 2022 al marco normativo?',
+      options:['Aumentar el valor de todas las multas.','Obligar la implementación del enfoque de Sistema Seguro.','Prohibir el uso de la bicicleta.','Eliminar la revisión técnico-mecánica.'],
+      correct:1,
+      feedbackCorrect:'¡Correcto! Esta ley consagró el Sistema Seguro, enfocando la responsabilidad en el diseño de un entorno que perdona errores.',
+      feedbackIncorrect:'La Ley Julián Esteban se centra en un cambio de paradigma hacia la prevención y la responsabilidad del sistema.'
+    },
+    { type:'multiple-choice', icon:'ph-person-simple-walk-fill',
+      context: 'La ley otorga una prioridad especial a los actores más frágiles en la vía.',
+      question:'¿Qué normas específicas protegen a las personas peatonas en Colombia?',
+      options:['Deben cruzar por las cebras y puentes peatonales.','Quienes conducen deben reducir la velocidad en zonas escolares.','Tienen prelación en las intersecciones sobre los vehículos.','Pueden caminar por la mitad de la calzada en cualquier vía.'],
+      correct:[0,1,2],
+      feedbackCorrect:'¡Muy bien! La ley protege a las personas peatonas dándoles prioridad y obligando a quienes conducen a adaptar su comportamiento.',
+      feedbackIncorrect:'Aunque las personas peatonas tienen deberes, la ley prioriza siempre su protección.'
+    },
+    { type:'single-choice', icon:'ph-camera-fill',
+      context: 'La tecnología de fotodetección es una herramienta de control, pero tiene límites legales.',
+      question:'Según la Corte Constitucional (Sentencia C-038 de 2020), ¿qué es indispensable para que una fotomulta sea válida?',
+      options:['Que la cámara sea de alta definición.','Que se identifique plenamente a la persona conductora infractora.','Que el vehículo sea de un modelo reciente.','Que la multa se pague inmediatamente.'],
+      correct:1,
+      feedbackCorrect:'¡Brillante! La Corte defendió el debido proceso: la responsabilidad es personal y se debe identificar a quien cometió la falta.',
+      feedbackIncorrect:'La clave de la sentencia es la identificación de la persona infractora, no la tecnología ni el vehículo.'
+    },
+    { type:'multiple-choice', icon:'ph-bicycle-fill',
+      context: 'La Ley 1811 de 2016 o "Ley Probici" busca proteger e incentivar el uso de la bicicleta.',
+      question:'¿Qué medidas importantes introdujo la Ley Probici?',
+      options:['La distancia mínima de 1.5 metros para adelantar a un ciclista.','Incentivos para ir al trabajo en bicicleta.','La obligación de los municipios de planificar infraestructura para ciclistas.','La prohibición total de las bicicletas en la ciudad.'],
+      correct:[0,1,2],
+      feedbackCorrect:'¡Felicidades! Reconoces las herramientas legales que protegen a las personas ciclistas y promueven una movilidad sostenible.',
+      feedbackIncorrect:'La Ley Probici se enfoca en dar seguridad, espacio e incentivos a las personas ciclistas.'
+    }
+  ];
+
+
+  let state = { index: 0, solved: new Array(puzzles.length).fill(false), selected: [], soundReady: false, verifying: false };
+
+  const UI = {
+    startScreen: document.getElementById('start-screen'),
+    mainGame: document.getElementById('main-game'),
+    winScreen: document.getElementById('win-screen'),
+    puzzleTitle: document.getElementById('puzzle-title'),
+    puzzleContent: document.getElementById('puzzle-content'),
+    progressBarContainer: document.getElementById('progress-bar-container'),
+    timerBar: document.getElementById('timer-bar'),
+    navButtons: document.getElementById('navigation-buttons'),
+    gameCard: document.getElementById('game-content')
+  };
+
+  const TIMER_DURATION = 45; 
+  let timerInterval = null;
+
+  let sounds;
+  function initAudio(){
+    if (state.soundReady) return;
+    sounds = {
+      click: new Tone.MembraneSynth().toDestination(),
+      correct: new Tone.Synth({ oscillator:{ type:'sine' }, envelope:{ attack:0.005, decay:0.1, sustain:0.3, release:1 }}).toDestination(),
+      incorrect: new Tone.Synth({ oscillator:{ type:'square' }, envelope:{ attack:0.01, decay:0.2, sustain:0.1, release:0.5 }}).toDestination(),
+      tick: new Tone.Synth({ oscillator:{ type:'triangle' }, volume:-20, envelope:{ attack:0.001, decay:0.1, sustain:0, release:0.1 }}).toDestination(),
+      win: new Tone.PolySynth(Tone.Synth, { volume: -8, envelope: { attack: 0.01, decay: 0.5, sustain: 0.2, release: 0.5 } }).toDestination(),
+      applause: new Tone.NoiseSynth({ noise: { type: 'white' }, envelope: { attack: 0.005, decay: 0.3, sustain: 0.1, release: 0.5 }, volume: -10 }).toDestination()
+    };
+    state.soundReady = true;
+  }
+  function play(name){
+    if (!state.soundReady || !sounds) return;
+    try {
+      if (name === 'win') {
+        sounds.win.triggerAttackRelease(["C4", "E4", "G4", "C5"], "1s", Tone.now());
+        return;
+      }
+      if (name === 'applause') {
+          sounds.applause.triggerAttackRelease("0.8s", Tone.now());
+          setTimeout(() => sounds.applause.triggerAttackRelease("0.8s", Tone.now() + 0.2), 200);
+          setTimeout(() => sounds.applause.triggerAttackRelease("0.8s", Tone.now() + 0.4), 400);
+          return;
+      }
+      const map = { click:['C1','8n'], correct:['C5','8n'], incorrect:['F3','8n'], tick:['C4','16n'] };
+      sounds[name]?.triggerAttackRelease(...map[name]);
+    } catch (e) { console.error("Error de sonido:", e); }
+  }
+
+  async function startGame(){
+    try { await Tone.start(); } catch(e){}
+    initAudio();
+    play('click');
+    UI.startScreen.classList.add('hidden');
+    UI.mainGame.classList.remove('hidden');
+    UI.gameCard.classList.add('relative');
+    loadPuzzle(state.index);
+  }
+  function restartGame(){
+    play('click');
+    clearInterval(timerInterval);
+    state = { index:0, solved:new Array(puzzles.length).fill(false), selected:[], soundReady:true, verifying:false };
+    UI.winScreen.classList.add('hidden');
+    UI.startScreen.classList.remove('hidden');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    UI.progressBarContainer.innerHTML = '';
+    for (let i = 0; i < puzzles.length; i++) {
+        const segment = document.createElement('div');
+        segment.className = 'flex-1 progress-segment transition-colors duration-500';
+        if (state.solved[i]) {
+            segment.classList.add('bg-gradient-to-t', 'from-amber-500', 'to-yellow-400');
+        } else {
+            segment.classList.add('bg-transparent');
+        }
+        UI.progressBarContainer.appendChild(segment);
+    }
+  }
+
+  function loadPuzzle(i){
+    clearInterval(timerInterval);
+    state.selected = [];
+    state.verifying = false;
+    UI.gameCard.querySelector('#feedback-overlay')?.remove();
+    updateProgress();
+    const p = puzzles[i];
+    UI.puzzleTitle.innerHTML = `<i class="ph ${p.icon} text-2xl sm:text-3xl" aria-hidden="true"></i><span class="font-title" aria-live="polite">🔹 Reto ${i+1} de ${puzzles.length}</span>`;
+    
+    let contextHtml = p.context ? `<p class="text-xs sm:text-sm text-gray-400 mb-2">${p.context}</p>` : '';
+    let questionHtml = `<p class="text-base sm:text-lg mb-4 text-gray-200">${p.question}</p>`;
+    let html = contextHtml + questionHtml;
+    
+    let instruction = '';
+    if (p.type==='multiple-choice') instruction='(Selecciona <b>varias respuestas</b>)';
+    else if (p.type==='single-choice' || p.type==='fill-in-the-blank') instruction='(Selecciona <b>una respuesta</b>)';
+    else if (p.type==='numbered-ordering') instruction='(<b>Asigna un número</b> a cada fase para ordenarlas)';
+    else if (p.type==='dropdown-matching') instruction='(<b>Selecciona</b> la opción correcta para cada caso)';
+    html += `<p class="text-xs text-amber-300 bg-gray-900/50 p-2 rounded-md mb-4">${instruction}</p>`;
+
+    if (p.type==='multiple-choice' || p.type==='single-choice' || p.type === 'fill-in-the-blank'){
+      html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-3" role="listbox">';
+      const shuffledOptions = p.options.map((value, originalIndex) => ({ value, originalIndex }));
+      shuffle(shuffledOptions);
+      shuffledOptions.forEach(({ value, originalIndex })=>{
+        const clickHandlerType = p.type === 'multiple-choice' ? 'multiple-choice' : 'single-choice';
+        html += `<div tabindex="0" role="option" aria-selected="false" data-original-index="${originalIndex}" onclick="toggleSelect(this, ${originalIndex}, '${clickHandlerType}')" onkeydown="handleOptionKey(event, this, ${originalIndex}, '${clickHandlerType}')" class="option-item p-3 rounded-lg cursor-pointer flex items-center gap-3 text-sm"><i class="ph ph-caret-right text-orange-400 text-lg"></i> <div>${value}</div></div>`;
+      });
+      html += '</div>';
+    } else if (p.type === 'numbered-ordering') {
+        html += '<div class="space-y-3">';
+        const numItems = p.items.length;
+        const shuffledItems = p.items.map((value, originalIndex) => ({ value, originalIndex }));
+        shuffle(shuffledItems);
+        shuffledItems.forEach(({ value, originalIndex }) => {
+            let optionsHtml = '';
+            for(let j = 1; j <= numItems; j++) {
+                optionsHtml += `<option value="${j}">${j}</option>`;
+            }
+            html += `
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2 rounded-lg bg-gray-900/50">
+                    <label for="order-select-${originalIndex}" class="stem flex-1 text-gray-300 text-sm mb-2 sm:mb-0">${value}</label>
+                    <select id="order-select-${originalIndex}" data-original-index="${originalIndex}" onchange="checkOrderingDropdowns()" class="theme-select p-2 rounded-lg w-full sm:w-24 text-sm">
+                        <option value="">Pos.</option>
+                        ${optionsHtml}
+                    </select>
+                </div>`;
+        });
+        html += '</div>';
+    } else if (p.type === 'dropdown-matching') {
+        html += '<div class="space-y-3">';
+        const shuffledOptions = p.options.map((value, originalIndex) => ({ value, originalIndex }));
+        shuffle(shuffledOptions);
+        p.stems.forEach((stem, index) => {
+            let optionsHtml = shuffledOptions.map(({ value, originalIndex }) => `<option value="${originalIndex}">${value}</option>`).join('');
+            html += `
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2 rounded-lg bg-gray-900/50">
+                    <label for="select-${index}" class="stem flex-1 text-gray-300 text-sm mb-2 sm:mb-0">${stem}</label>
+                    <select id="select-${index}" data-stem-index="${index}" onchange="checkDropdowns()" class="theme-select p-2 rounded-lg w-full sm:w-auto text-sm">
+                        <option value="">Selecciona...</option>
+                        ${optionsHtml}
+                    </select>
+                </div>`;
+        });
+        html += '</div>';
+    }
+
+    UI.puzzleContent.innerHTML = html;
+    const verify = `<button id="verifyBtn" onclick="checkAnswer()" class="theme-button theme-button-primary font-bold py-2 px-6 sm:py-3 sm:px-8 rounded-lg uppercase font-title opacity-50 pointer-events-none text-sm sm:text-base" aria-disabled="true">Verificar</button>`;
+    UI.navButtons.innerHTML = verify;
+    startTimer();
+  }
+
+  function nextChallenge(){
+    play('click');
+    state.index++;
+    if (state.index < puzzles.length){
+      loadPuzzle(state.index);
+    } else {
+      updateProgress();
+      UI.mainGame.classList.add('hidden');
+      UI.winScreen.classList.remove('hidden');
+      play('win');
+      play('applause');
+      const canvas = document.getElementById('win-confetti-canvas');
+      if(canvas) launchConfetti(canvas, { duration: 3000, particles: 200 });
+    }
+  }
+
+  function startTimer(){
+    clearInterval(timerInterval);
+    let timeLeft = TIMER_DURATION;
+    UI.timerBar.style.width = '100%';
+    UI.timerBar.style.height = '100%';
+    timerInterval = setInterval(()=>{
+      timeLeft--;
+      const pct = Math.max(0, (timeLeft / TIMER_DURATION) * 100);
+      UI.timerBar.style.width = pct + '%';
+      UI.timerBar.style.height = pct + '%';
+      if (timeLeft < 5) play('tick');
+      if (timeLeft <= 0){ clearInterval(timerInterval); timeUp(); }
+    }, 1000);
+  }
+  function timeUp(){
+    play('incorrect');
+    showOverlayFeedback('El pulso vital se agotó. ¡Pero en la movilidad segura, siempre hay una nueva oportunidad!', false, true);
+  }
+
+  function setVerifyEnabled(enabled){
+    const btn = document.getElementById('verifyBtn');
+    if (!btn) return;
+    if (enabled){ btn.classList.remove('opacity-50','pointer-events-none'); btn.setAttribute('aria-disabled','false'); }
+    else { btn.classList.add('opacity-50','pointer-events-none'); btn.setAttribute('aria-disabled','true'); }
+  }
+  
+  function handleOptionKey(e, el, origIdx, type){ if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggleSelect(el, origIdx, type); } }
+  
+  function toggleSelect(el, origIdx, type){
+    play('click');
+    if (type==='single-choice'){
+      document.querySelectorAll('#puzzle-content .option-item.selected').forEach(n=> n.classList.remove('selected'));
+      el.classList.add('selected'); 
+      state.selected = [origIdx];
+    } else { // Handles multiple-choice
+      el.classList.toggle('selected');
+      state.selected = Array.from(document.querySelectorAll('#puzzle-content .option-item.selected')).map(n => parseInt(n.dataset.originalIndex));
+    }
+    setVerifyEnabled(state.selected.length>0);
+  }
+
+  function checkDropdowns() {
+    const selects = document.querySelectorAll('#puzzle-content select');
+    const allSelected = Array.from(selects).every(s => s.value !== "");
+    setVerifyEnabled(allSelected);
+  }
+  function checkOrderingDropdowns() {
+    const selects = document.querySelectorAll('#puzzle-content select');
+    const allSelected = Array.from(selects).every(s => s.value !== "");
+    setVerifyEnabled(allSelected);
+  }
+
+  function checkAnswer(){
+    if (state.verifying) return; state.verifying = true; play('click');
+    const p = puzzles[state.index];
+    let ok = false;
+    if (p.type==='single-choice' || p.type === 'fill-in-the-blank'){
+      ok = state.selected.length===1 && state.selected[0]===p.correct;
+    } else if (p.type==='multiple-choice'){
+      ok = p.correct.length === state.selected.length && p.correct.every(v => state.selected.includes(v));
+    } else if (p.type === 'numbered-ordering') {
+        const selects = document.querySelectorAll('#puzzle-content select');
+        const selectedValues = Array.from(selects).map(s => s.value);
+        const hasDuplicates = new Set(selectedValues).size !== selectedValues.length;
+        if (hasDuplicates || selectedValues.includes("")) {
+            ok = false;
+        } else {
+            ok = Array.from(selects).every(select => {
+                const originalIndex = parseInt(select.dataset.originalIndex);
+                const selectedPosition = parseInt(select.value);
+                return p.correct[originalIndex] === selectedPosition;
+            });
+        }
+    } else if (p.type === 'dropdown-matching') {
+        const selects = document.querySelectorAll('#puzzle-content select');
+        ok = Array.from(selects).every(select => {
+            const stemIndex = parseInt(select.dataset.stemIndex);
+            return parseInt(select.value) === p.correct[stemIndex];
+        });
+    }
+    const feedbackText = ok ? p.feedbackCorrect : p.feedbackIncorrect;
+    showOverlayFeedback(feedbackText, ok);
+    if (ok){ play('correct'); state.solved[state.index] = true; updateProgress(); }
+    else { play('incorrect'); }
+  }
+
+  function showOverlayFeedback(text, isCorrect, timeOut=false){
+    clearInterval(timerInterval);
+    UI.gameCard.querySelector('#feedback-overlay')?.remove();
+    const color = isCorrect ? 'green' : 'red';
+    const icon  = isCorrect ? '🎯' : (timeOut ? '⏰' : '⚠️');
+    const title = isCorrect ? '¡ACERTADO!' : (timeOut ? '¡TIEMPO AGOTADO!' : 'REINTÉNTALO');
+    const wrapper = document.createElement('div');
+    wrapper.id = 'feedback-overlay';
+    wrapper.className = 'absolute inset-0 z-10 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4';
+    wrapper.innerHTML = `
+      <div class="relative w-full max-w-xl"><div class="absolute -inset-0.5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-400 rounded-3xl blur opacity-40"></div>
+        <div class="theme-box relative p-4 sm:p-6 rounded-3xl border-${color}-500 text-center">
+          <div class="text-3xl sm:text-4xl mb-2">${icon}</div><h3 class="text-xl sm:text-2xl md:text-3xl font-extrabold font-title text-${color}-400 tracking-wide">${title}</h3>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-amber-100">${text}</p>
+          <div class="mt-5 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
+            ${isCorrect
+              ? '<button class="w-full sm:w-auto theme-button theme-button-primary font-bold py-2.5 px-4 rounded-lg font-title shadow-md text-sm sm:text-base" onclick="nextChallenge()">Siguiente &rarr;</button>'
+              : '<button class="w-full sm:w-auto theme-button theme-button-primary font-bold py-2.5 px-4 rounded-lg font-title shadow-md text-sm sm:text-base" onclick="loadPuzzle(state.index)">Reintentar</button>'}
+          </div>
+          <canvas id="confetti-canvas" class="pointer-events-none absolute inset-0 w-full h-full"></canvas>
+        </div></div>`;
+    UI.gameCard.appendChild(wrapper);
+    UI.navButtons.innerHTML = '';
+    if (isCorrect) launchConfetti(wrapper.querySelector('#confetti-canvas'));
+  }
+
+  function toggleFullScreen(){
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(err => console.log(err.message));
+    else document.exitFullscreen();
+  }
+  document.addEventListener('fullscreenchange', ()=>{
+    const icon = document.querySelector('#fullscreen-btn i');
+    if (!icon) return;
+    icon.classList.toggle('ph-arrows-out', !document.fullscreenElement);
+    icon.classList.toggle('ph-arrows-in', !!document.fullscreenElement);
+  });
+
+  function launchConfetti(canvas, { duration = 1200, particles = 120 } = {}) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d'), D = devicePixelRatio;
+      canvas.width = canvas.offsetWidth * D;
+      canvas.height = canvas.offsetHeight * D;
+      const p = Array.from({ length: particles }, () => ({
+          x: Math.random() * canvas.width,
+          y: -Math.random() * canvas.height * 0.3,
+          s: (Math.random() * 3 + 2) * D,
+          c: 'hsl(' + (Math.random() * 30 + 30) + ',90%,65%)', // Tonos de amarillo/naranja
+          vx: (Math.random() - .5) * 4 * D,
+          vy: (Math.random() * 2 + 2) * D,
+          r: Math.random() * Math.PI * 2,
+          vr: (Math.random() - .5) * .2
+      }));
+      let start, raf = requestAnimationFrame(function step(ts) {
+          if (!start) start = ts;
+          if (ts - start > duration) return cancelAnimationFrame(raf);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          p.forEach(i => {
+              i.x += i.vx; i.y += i.vy; i.r += i.vr;
+              if (i.y > canvas.height) { i.y = -10; i.x = Math.random() * canvas.width }
+              ctx.save(); ctx.translate(i.x, i.y); ctx.rotate(i.r); ctx.fillStyle = i.c; ctx.fillRect(-i.s / 2, -i.s / 2, i.s, i.s * .6); ctx.restore();
+          });
+          raf = requestAnimationFrame(step);
+      });
+  }
+
+  window.startGame = startGame;
+  window.restartGame = restartGame;
+  window.nextChallenge = nextChallenge;
+  window.toggleSelect = toggleSelect;
+  window.checkAnswer = checkAnswer;
+  window.handleOptionKey = handleOptionKey;
+  window.loadPuzzle = loadPuzzle;
+  window.toggleFullScreen = toggleFullScreen;
+  window.checkDropdowns = checkDropdowns;
+  window.checkOrderingDropdowns = checkOrderingDropdowns;
+  </script>
+</body>
+</html>
